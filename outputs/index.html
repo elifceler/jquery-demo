@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>jQuery Kapsamlı Demo Atölyesi</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Demo bölümleri">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">jQ</span>
+          <div>
+            <strong>jQuery Atölyesi</strong>
+            <span>Seç, değiştir, canlandır</span>
+          </div>
+        </div>
+        <nav class="section-nav" aria-label="Sayfa içi gezinme">
+          <a href="#selectors">Seçiciler</a>
+          <a href="#traversal">Gezinme</a>
+          <a href="#dom">DOM</a>
+          <a href="#events">Event</a>
+          <a href="#effects">Efekt</a>
+          <a href="#ajax">AJAX</a>
+          <a href="#forms">Form</a>
+          <a href="#utilities">Utility</a>
+          <a href="#plugin">Plugin</a>
+          <a href="#layout">Ölçüm</a>
+        </nav>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Etkileşimli referans demo</p>
+            <h1>jQuery'nin temel ve ileri özelliklerini tek sayfada deneyin.</h1>
+          </div>
+          <div class="status-panel" role="status" aria-live="polite">
+            <span class="pulse" aria-hidden="true"></span>
+            <span id="runtime-status">jQuery yükleniyor...</span>
+          </div>
+        </header>
+
+        <section class="overview" aria-label="Kapsam özeti">
+          <article>
+            <span class="metric">10</span>
+            <strong>Çalışan modül</strong>
+            <p>Her bölüm gerçek jQuery çağrılarıyla tepki verir.</p>
+          </article>
+          <article>
+            <span class="metric">60+</span>
+            <strong>API örneği</strong>
+            <p>Selectors, DOM, event, Ajax, Deferred, plugin ve daha fazlası.</p>
+          </article>
+          <article>
+            <span class="metric">0</span>
+            <strong>Kurulum gereksinimi</strong>
+            <p>HTML dosyasını açmanız yeterli; internet varsa CDN üzerinden çalışır.</p>
+          </article>
+        </section>
+
+        <section id="selectors" class="demo-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">01 / Seçiciler</p>
+              <h2>CSS, attribute, pseudo ve form seçicileri</h2>
+            </div>
+            <code>$('.card[data-state="active"]:contains("API")')</code>
+          </div>
+          <div class="workbench two-col">
+            <div class="panel">
+              <div class="toolbar">
+                <button class="tool-btn" data-selector=".selector-card">Tüm kartlar</button>
+                <button class="tool-btn" data-selector=".selector-card.hot">.hot</button>
+                <button class="tool-btn" data-selector='[data-kind="api"]'>[data-kind=api]</button>
+                <button class="tool-btn" data-selector=".selector-card:even">:even</button>
+                <button class="tool-btn" data-selector=".selector-card:contains('Event')">:contains</button>
+                <button class="tool-btn" data-selector="input:checked">input:checked</button>
+              </div>
+              <div class="selector-grid">
+                <article class="selector-card hot" data-kind="dom">
+                  <span>DOM</span>
+                  <strong>.addClass()</strong>
+                  <small>class değişimi</small>
+                </article>
+                <article class="selector-card" data-kind="api">
+                  <span>API</span>
+                  <strong>$.ajax()</strong>
+                  <small>uzak veri</small>
+                </article>
+                <article class="selector-card hot" data-kind="event">
+                  <span>Event</span>
+                  <strong>.on()</strong>
+                  <small>delegation</small>
+                </article>
+                <article class="selector-card" data-kind="fx">
+                  <span>Efekt</span>
+                  <strong>.animate()</strong>
+                  <small>queue</small>
+                </article>
+              </div>
+              <label class="check-row">
+                <input type="checkbox" checked>
+                <span>Form seçicisi için örnek checkbox</span>
+              </label>
+            </div>
+            <div class="code-panel">
+              <h3>Son seçici</h3>
+              <pre id="selector-output">Henüz seçici çalıştırılmadı.</pre>
+            </div>
+          </div>
+        </section>
+
+        <section id="traversal" class="demo-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">02 / Traversal</p>
+              <h2>DOM ağacında gezinme</h2>
+            </div>
+            <code>.find() .closest() .siblings() .filter() .eq()</code>
+          </div>
+          <div class="workbench">
+            <div class="family-tree" id="family-tree">
+              <div class="node root">.root
+                <div class="branch">
+                  <div class="node group" data-role="menu">.group
+                    <button class="node leaf active" data-node="alpha">alpha</button>
+                    <button class="node leaf" data-node="beta">beta</button>
+                    <button class="node leaf special" data-node="gamma">gamma</button>
+                  </div>
+                  <div class="node group" data-role="content">.group
+                    <button class="node leaf" data-node="delta">delta</button>
+                    <button class="node leaf special" data-node="epsilon">epsilon</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="toolbar">
+              <button class="tool-btn" data-traverse="parent">parent()</button>
+              <button class="tool-btn" data-traverse="closest">closest('.group')</button>
+              <button class="tool-btn" data-traverse="siblings">siblings()</button>
+              <button class="tool-btn" data-traverse="find">find('.special')</button>
+              <button class="tool-btn" data-traverse="filter">filter(':contains(a)')</button>
+              <button class="tool-btn" data-traverse="eq">eq(2)</button>
+            </div>
+            <pre class="inline-log" id="traversal-log">Aktif düğüm: alpha</pre>
+          </div>
+        </section>
+
+        <section id="dom" class="demo-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">03 / DOM Manipülasyonu</p>
+              <h2>İçerik, attribute, class, css, data ve node ekleme</h2>
+            </div>
+            <code>.html() .text() .val() .attr() .prop() .data()</code>
+          </div>
+          <div class="workbench two-col">
+            <div class="panel">
+              <div class="toolbar">
+                <button class="tool-btn" id="dom-add">append()</button>
+                <button class="tool-btn" id="dom-prepend">prepend()</button>
+                <button class="tool-btn" id="dom-wrap">wrap()</button>
+                <button class="tool-btn" id="dom-clone">clone()</button>
+                <button class="tool-btn" id="dom-style">css()</button>
+                <button class="tool-btn" id="dom-reset">reset</button>
+              </div>
+              <div id="dom-stage" class="dom-stage" data-created="0">
+                <p class="dom-item" data-score="8">Birinci öğe</p>
+                <p class="dom-item" data-score="13">İkinci öğe</p>
+              </div>
+            </div>
+            <div class="inspector">
+              <label>
+                Metin
+                <input id="dom-text" type="text" value="jQuery metni değiştirdi">
+              </label>
+              <label>
+                Renk
+                <select id="dom-color">
+                  <option value="#247c6d">Teal</option>
+                  <option value="#c2410c">Mercan</option>
+                  <option value="#7c3aed">Mor</option>
+                </select>
+              </label>
+              <button class="primary-btn" id="dom-apply">text() + attr() + data()</button>
+              <pre id="dom-log">DOM durumu burada görünecek.</pre>
+            </div>
+          </div>
+        </section>
+
+        <section id="events" class="demo-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">04 / Events</p>
+              <h2>on, one, off, trigger, delegation ve özel event</h2>
+            </div>
+            <code>.on('click.namespace', selector, handler)</code>
+          </div>
+          <div class="workbench two-col">
+            <div class="panel">
+              <div class="event-board" id="event-board">
+                <button class="event-chip" data-count="0">Delegated chip</button>
+                <button class="event-chip" data-count="0">Delegated chip</button>
+              </div>
+              <div class="toolbar">
+                <button class="tool-btn" id="event-add">Yeni chip</button>
+                <button class="tool-btn" id="event-once">one()</button>
+                <button class="tool-btn" id="event-trigger">trigger('demo:flash')</button>
+                <button class="tool-btn" id="event-off">off('.demo')</button>
+              </div>
+            </div>
+            <div class="code-panel">
+              <h3>Event günlüğü</h3>
+              <pre id="event-log">Delegated click hazır.</pre>
+            </div>
+          </div>
+        </section>
+
+        <section id="effects" class="demo-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">05 / Efektler</p>
+              <h2>show/hide, fade, slide, animate, queue ve stop</h2>
+            </div>
+            <code>.fadeToggle() .slideToggle() .animate() .queue()</code>
+          </div>
+          <div class="workbench">
+            <div class="effect-stage">
+              <div class="effect-orbit">
+                <div id="effect-box" class="effect-box">FX</div>
+              </div>
+            </div>
+            <div class="toolbar">
+              <button class="tool-btn" id="fx-toggle">toggle()</button>
+              <button class="tool-btn" id="fx-fade">fadeToggle()</button>
+              <button class="tool-btn" id="fx-slide">slideToggle()</button>
+              <button class="tool-btn" id="fx-animate">animate()</button>
+              <button class="tool-btn" id="fx-queue">queue()</button>
+              <button class="tool-btn" id="fx-stop">stop(true)</button>
+            </div>
+            <pre class="inline-log" id="fx-log">Efekt hazır.</pre>
+          </div>
+        </section>
+
+        <section id="ajax" class="demo-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">06 / AJAX + Deferred</p>
+              <h2>$.ajax, $.getJSON, $.Deferred, promise ve hata yönetimi</h2>
+            </div>
+            <code>$.when(requestA, requestB).done(...)</code>
+          </div>
+          <div class="workbench two-col">
+            <div class="panel">
+              <div class="toolbar">
+                <button class="tool-btn" id="ajax-live">Canlı API çağır</button>
+                <button class="tool-btn" id="ajax-mock">Mock Deferred</button>
+                <button class="tool-btn" id="ajax-error">Hata akışı</button>
+                <button class="tool-btn" id="ajax-param">$.param()</button>
+              </div>
+              <div class="ajax-results" id="ajax-results"></div>
+            </div>
+            <div class="code-panel">
+              <h3>Yanıt</h3>
+              <pre id="ajax-log">AJAX örneği çalıştırılmadı.</pre>
+            </div>
+          </div>
+        </section>
+
+        <section id="forms" class="demo-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">07 / Formlar</p>
+              <h2>val, prop, serialize, serializeArray ve validation</h2>
+            </div>
+            <code>$('form').serializeArray()</code>
+          </div>
+          <div class="workbench two-col">
+            <form id="profile-form" class="panel form-grid">
+              <label>
+                Ad
+                <input name="name" type="text" value="Ada">
+              </label>
+              <label>
+                Rol
+                <select name="role">
+                  <option>Frontend</option>
+                  <option>Backend</option>
+                  <option>Full-stack</option>
+                </select>
+              </label>
+              <fieldset>
+                <legend>Tercihler</legend>
+                <label class="check-row"><input name="likes" value="selectors" type="checkbox" checked> Seçiciler</label>
+                <label class="check-row"><input name="likes" value="effects" type="checkbox"> Efektler</label>
+                <label class="check-row"><input name="likes" value="ajax" type="checkbox" checked> AJAX</label>
+              </fieldset>
+              <label class="check-row">
+                <input name="active" type="checkbox" checked>
+                Aktif kullanıcı
+              </label>
+              <div class="toolbar">
+                <button class="primary-btn" type="submit">serializeArray()</button>
+                <button class="tool-btn" id="form-fill" type="button">val()</button>
+                <button class="tool-btn" id="form-disable" type="button">prop()</button>
+              </div>
+            </form>
+            <div class="code-panel">
+              <h3>Form çıktısı</h3>
+              <pre id="form-log">Form gönderilmedi.</pre>
+            </div>
+          </div>
+        </section>
+
+        <section id="utilities" class="demo-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">08 / Utilities</p>
+              <h2>each, map, grep, extend, type kontrolleri ve Callbacks</h2>
+            </div>
+            <code>$.map() $.grep() $.extend(true, ...)</code>
+          </div>
+          <div class="workbench two-col">
+            <div class="panel">
+              <div class="utility-list" id="utility-list">
+                <span data-score="4">DOM</span>
+                <span data-score="9">Event</span>
+                <span data-score="7">Ajax</span>
+                <span data-score="3">FX</span>
+                <span data-score="10">Plugin</span>
+              </div>
+              <div class="toolbar">
+                <button class="tool-btn" id="util-each">$.each()</button>
+                <button class="tool-btn" id="util-map">$.map()</button>
+                <button class="tool-btn" id="util-grep">$.grep()</button>
+                <button class="tool-btn" id="util-extend">$.extend(true)</button>
+                <button class="tool-btn" id="util-callbacks">$.Callbacks()</button>
+              </div>
+            </div>
+            <div class="code-panel">
+              <h3>Utility çıktısı</h3>
+              <pre id="utility-log">Utility örneği bekliyor.</pre>
+            </div>
+          </div>
+        </section>
+
+        <section id="plugin" class="demo-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">09 / Plugin Deseni</p>
+              <h2>$.fn ile zincirlenebilir küçük plugin</h2>
+            </div>
+            <code>$.fn.badgeify = function(options) { ... }</code>
+          </div>
+          <div class="workbench two-col">
+            <div class="panel">
+              <div class="plugin-targets">
+                <button class="badge-target">DOM</button>
+                <button class="badge-target">Event</button>
+                <button class="badge-target">Ajax</button>
+              </div>
+              <div class="toolbar">
+                <button class="tool-btn" id="plugin-run">Plugin çalıştır</button>
+                <button class="tool-btn" id="plugin-destroy">Temizle</button>
+              </div>
+            </div>
+            <div class="code-panel">
+              <h3>Plugin notu</h3>
+              <pre id="plugin-log">Plugin zincirlenebilir ve option alır.</pre>
+            </div>
+          </div>
+        </section>
+
+        <section id="layout" class="demo-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">10 / Ölçüm ve Pozisyon</p>
+              <h2>width, height, offset, position, scrollTop ve resize</h2>
+            </div>
+            <code>.outerWidth() .offset() $(window).on('resize')</code>
+          </div>
+          <div class="workbench two-col">
+            <div class="panel layout-stage" id="layout-stage">
+              <div id="measure-box" class="measure-box">Ölç beni</div>
+            </div>
+            <div class="code-panel">
+              <div class="toolbar">
+                <button class="tool-btn" id="measure-read">Ölç</button>
+                <button class="tool-btn" id="measure-scroll">scrollTop()</button>
+              </div>
+              <pre id="measure-log">Ölçüm bekleniyor.</pre>
+            </div>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <p>Bu demo jQuery 3.x ile hazırlanmıştır. CDN yüklenemezse sayfa görsel olarak açılır, etkileşimler için internet bağlantısı gerekir.</p>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
